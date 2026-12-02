@@ -1,0 +1,466 @@
+<title>Новый год 2027 в Минске</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column — calendar-strip hero, conclusions, group-size switch driving a scenario shortlist, then a filterable catalogue and field notes. Snow-grey ground, spruce accent, copper only for banya marks. */
+:root{
+  --bg:#EEF2F0; --surface:#FFFFFF; --ink:#13201B; --muted:#56655F; --line:#D5DDD9;
+  --pine:#1D5C46; --pine-ink:#FFFFFF; --pine-soft:#DDEBE4; --copper:#99541F; --copper-soft:#F3E4D7;
+  --ok:#2C7A4B; --ok-soft:#DCEFE2; --warn:#8A6100; --warn-soft:#F5EACB; --bad:#A0392A; --bad-soft:#F6DFDA;
+  --f-display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --f-body:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1412; --surface:#151E1B; --ink:#E4ECE8; --muted:#94A49D; --line:#25322E;
+  --pine:#73C4A2; --pine-ink:#0D1412; --pine-soft:#1A3029; --copper:#E3A26C; --copper-soft:#33251B;
+  --ok:#74CF98; --ok-soft:#173326; --warn:#E6BC62; --warn-soft:#352B14; --bad:#F08E7E; --bad-soft:#3A1F1A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1412; --surface:#151E1B; --ink:#E4ECE8; --muted:#94A49D; --line:#25322E;
+  --pine:#73C4A2; --pine-ink:#0D1412; --pine-soft:#1A3029; --copper:#E3A26C; --copper-soft:#33251B;
+  --ok:#74CF98; --ok-soft:#173326; --warn:#E6BC62; --warn-soft:#352B14; --bad:#F08E7E; --bad-soft:#3A1F1A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{text-wrap:balance;margin:0}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,6vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
+h2{font-family:var(--f-display);font-weight:500;font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.2}
+h3{font-size:1.08rem;font-weight:600;line-height:1.3}
+p{margin:0}
+a{color:var(--pine)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+section{padding-block:40px}
+section+section{border-top:1px solid var(--line)}
+.lead{color:var(--muted);max-width:68ch}
+
+/* hero */
+.hero{padding-block:40px 32px;display:grid;gap:24px}
+.hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end}
+.hero h1 span{display:block;color:var(--pine)}
+.countdown{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);text-align:right}
+.countdown b{display:block;font-family:var(--f-display);font-size:2rem;color:var(--ink);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:560px}
+.day{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface)}
+.day .d{font-family:var(--f-display);font-size:1.25rem}
+.day .w{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.day .t{font-size:.78rem;margin-top:2px}
+.day.work .t{color:var(--muted)}
+.day.off{background:var(--pine-soft);border-color:transparent}
+.day.off .t{color:var(--pine);font-weight:600}
+.day.ny{background:var(--pine);border-color:transparent;color:var(--pine-ink)}
+.day.ny .w,.day.ny .t{color:var(--pine-ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.fact{font-size:.85rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+
+/* conclusions */
+.concl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px;margin-top:20px}
+.concl div{display:grid;gap:4px;align-content:start}
+.concl .k{font-family:var(--f-mono);font-size:1.15rem;color:var(--pine);font-weight:500}
+.concl p{color:var(--muted);font-size:.95rem}
+.concl b{color:var(--ink);font-weight:600}
+
+/* size switch */
+.sizebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px}
+.seg button{font:inherit;font-size:.92rem;border:0;background:transparent;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pine);color:var(--pine-ink)}
+.hint{font-size:.85rem;color:var(--muted)}
+
+/* scenarios */
+.scen{margin-top:28px;display:grid;gap:14px}
+.scen-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.scen-head p{color:var(--muted);font-size:.92rem;max-width:62ch}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pick{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.pick.nofit{opacity:.55}
+.pick-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pick .where{font-size:.85rem;color:var(--muted)}
+.pp{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:1.05rem;font-weight:500}
+.pp small{display:block;font-size:.75rem;color:var(--muted);font-weight:400}
+.pick p{font-size:.9rem}
+.pick .watch{font-size:.82rem;color:var(--muted)}
+.fit{font-family:var(--f-mono);font-size:.72rem;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.fit.y{background:var(--ok-soft);color:var(--ok)}
+.fit.n{background:var(--bad-soft);color:var(--bad)}
+.fit.q{background:var(--warn-soft);color:var(--warn)}
+.banya{font-size:.82rem;color:var(--copper)}
+.banya::before{content:"♨ ";}
+.linkbtn{font:inherit;font-size:.85rem;background:none;border:0;padding:0;color:var(--pine);cursor:pointer;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+
+/* combos */
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}
+.combo{display:grid;gap:6px;align-content:start;padding-left:14px;border-left:2px solid var(--pine)}
+.combo .steps{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.combo p{font-size:.92rem}
+
+/* catalogue */
+.filters{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:12px;border-bottom:1px solid var(--line);display:grid;gap:10px;margin-top:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow input[type=search],.frow select{font:inherit;font-size:.92rem;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+.frow input[type=search]{flex:1 1 220px}
+.chip{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.banya-chip[aria-pressed="true"]{background:var(--copper);border-color:var(--copper);color:var(--surface)}
+.count{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:10px;align-content:start;min-width:0;scroll-margin-top:180px;transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--pine)}
+.card-head{display:grid;gap:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.03em;padding:2px 8px;border-radius:4px;background:var(--bg);color:var(--muted)}
+.st{font-family:var(--f-mono);font-size:.7rem;padding:2px 8px;border-radius:4px}
+.st.confirmed_2027{background:var(--ok-soft);color:var(--ok)}
+.st.last_year_reference{background:var(--warn-soft);color:var(--warn)}
+.st.regular_price_only,.st.unknown{background:var(--bg);color:var(--muted)}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.86rem}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.card .offer{font-size:.9rem}
+.card details{font-size:.86rem}
+.card summary{cursor:pointer;color:var(--pine);font-weight:500}
+.card details[open] summary{margin-bottom:8px}
+.dl{display:grid;gap:8px}
+.dl b{font-weight:600}
+.src{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
+.src a{overflow-wrap:anywhere}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+
+/* notes */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 36px;margin-top:20px}
+.note h3{margin-bottom:8px}
+.note ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.93rem}
+.note li::marker{color:var(--pine)}
+.method{font-size:.9rem;color:var(--muted);display:grid;gap:8px;max-width:75ch;margin-top:14px}
+footer{padding-block:24px 48px;font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:520px){.cal{gap:4px}.day{padding:6px}.day .d{font-size:1.05rem}.day .t{font-size:.7rem}.countdown{text-align:left}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="eyebrow">Исследование на 2 декабря 2026 · компания 7–15 человек</div>
+        <h1>Новый год 2027 <span>в Минске и до часа езды</span></h1>
+      </div>
+      <div class="countdown" id="countdown"><b>29</b>дней до 31 декабря</div>
+    </div>
+    <div class="cal" aria-label="Календарь праздников">
+      <div class="day work"><div class="w">ср</div><div class="d">30</div><div class="t">рабочий</div></div>
+      <div class="day work"><div class="w">чт</div><div class="d">31</div><div class="t">рабочий, −1 час</div></div>
+      <div class="day ny"><div class="w">пт</div><div class="d">1</div><div class="t">выходной</div></div>
+      <div class="day off"><div class="w">сб</div><div class="d">2</div><div class="t">выходной</div></div>
+      <div class="day off"><div class="w">вс</div><div class="d">3</div><div class="t">выходной</div></div>
+    </div>
+    <div class="facts">
+      <span class="fact">Бюджет 200–500 BYN на человека</span>
+      <span class="fact">Формат: ночь 31→1 или две ночи 31→2</span>
+      <span class="fact">Все любят баню</span>
+      <span class="fact" id="factCount">125 мест в каталоге</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="h-concl">
+    <h2 id="h-concl">Что мы выяснили</h2>
+    <div class="concl">
+      <div><span class="k">80–250 BYN/чел</span><p><b>Ночь в бане в Минске дешевле всего и ещё доступна.</b> Сауны сдают ночь 22:00–утро за 750–2200 BYN на компанию, еду и алкоголь обычно можно принести свои. Остаётся бюджет на хороший ужин.</p></div>
+      <div><span class="k">3000–7600 BYN за дом</span><p><b>Дом с баней на 2 ночи — главный формат и главный дефицит.</b> На НГ сдают минимум 31→2, цена в 3–8 раз выше обычной. Небольшие дома почти разобраны, но в Threads хозяева ещё публикуют свободные.</p></div>
+      <div><span class="k">350–450 BYN/чел</span><p><b>Ресторан с программой — медианная цена.</b> Цены растут после 1 декабря, часто нужна 100% предоплата. Бань в городских ресторанах на НГ-ночь почти нет.</p></div>
+      <div><span class="k">360–640 + проживание</span><p><b>Загородные комплексы продают ночь только с банкетом.</b> Баня почти везде за доплату. Исключение — Заречаны: свой дом, банкет и баня в одном пакете.</p></div>
+      <div><span class="k">1–2 недели</span><p><b>Столько реально осталось на бронь.</b> Лучшие пакеты уже распроданы, предоплата 50–100% часто невозвратная. Договоритесь письменно, что будет, если компания уменьшится.</p></div>
+      <div><span class="k">Без салюта</span><p><b>Розничная продажа фейерверков запрещена с 2025 года.</b> Можно бенгальские огни и фонтаны. Такси за город в новогоднюю ночь почти не ездит, трансфер нужно заказать заранее.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-short">
+    <h2 id="h-short">Шорт-лист по сценариям</h2>
+    <p class="lead" style="margin-top:8px">Лучшие варианты из каталога, сгруппированные по формату. Выберите размер компании: у каждого варианта появится оценка цены на человека и отметка, влезаете ли вы.</p>
+    <div class="sizebar">
+      <div class="seg" role="group" aria-label="Размер компании">
+        <button type="button" data-size="7-8" aria-pressed="false">7–8 человек</button>
+        <button type="button" data-size="9-12" aria-pressed="true">9–12 человек</button>
+        <button type="button" data-size="13-15" aria-pressed="false">13–15 человек</button>
+      </div>
+      <span class="hint">Цена на человека — базовая аренда, делённая на число гостей. За гостей сверх базы бывает доплата.</span>
+    </div>
+    <div id="scenarios"></div>
+  </section>
+
+  <section aria-labelledby="h-combo">
+    <h2 id="h-combo">Комбинации</h2>
+    <p class="lead" style="margin-top:8px">Форматы можно склеивать: баня отдельно от застолья, город плюс активность на 1–2 января.</p>
+    <div class="combos">
+      <div class="combo"><div class="steps">31.12 день → 31.12 ночь</div><h3>Пар днём, праздник вечером</h3><p>Днём 31-го парение с мастером в VOLKI или «Карелии», вечером закрытый VIP-зал в Rustaveli или караоке-комната в ZAVOD. Премиальные бани закрываются к 23:00, поэтому только днём. Уточните, работают ли они 31-го.</p></div>
+      <div class="combo"><div class="steps">31.12 → 01.01 → 02.01</div><h3>Дом в Логойском районе + лыжи</h3><p>Дом у склона Силичи или «Добры густ», 1 января кататься. В прошлом году 1 января Силичи работали 12:00–22:00 с ночным катанием. Если не будет снега, остаётся тюбинг и крытый каток.</p></div>
+      <div class="combo"><div class="steps">ночь в бане → 1 января</div><h3>Баня в центре + бранч</h3><p>Ночь в «Витебском дворике» у Немиги, 1 января праздничный бранч в Marriott (180 BYN). До салюта на Октябрьской пешком, метро в прошлом году работало до 4:00.</p></div>
+      <div class="combo"><div class="steps">ресторан → танцы до утра</div><h3>Банкет и клуб</h3><p>Ужин до часа ночи, салют около 01:00–01:30 с Октябрьской площади, потом RE:PUBLIC до 06:00 (вход 30 BYN, столик 30–60).</p></div>
+      <div class="combo"><div class="steps">вечер-игра → застолье</div><h3>Нестандартный старт</h3><p>Ночной «Бункер» для 4–12 человек: у каждого роль, места в убежище нужно отстоять в споре. Потом ужин или баня. Самая вирусная идея в Threads — ночной поезд Минск → Витебск 31.12 в 23:00.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-cat" id="catalog">
+    <h2 id="h-cat">Весь каталог</h2>
+    <p class="lead" style="margin-top:8px">Все найденные места с источниками. Зелёная метка «Цена НГ-2027» значит, что предложение на этот Новый год опубликовано. Остальное — прошлогодние цены или обычный прайс, их нужно уточнять звонком.</p>
+    <div class="filters" role="search">
+      <div class="frow">
+        <input type="search" id="q" placeholder="Поиск: название, район, «чан», «караоке»…" aria-label="Поиск">
+        <select id="sort" aria-label="Сортировка">
+          <option value="status">Сначала с ценой на НГ-2027</option>
+          <option value="drive">Ближе к центру</option>
+          <option value="tier">Дешевле</option>
+          <option value="cap">Вместительнее</option>
+        </select>
+      </div>
+      <div class="frow" id="sizeRow">
+        <button type="button" class="chip" data-csize="all" aria-pressed="false">Любая компания</button>
+        <button type="button" class="chip" data-csize="7-8" aria-pressed="false">7–8</button>
+        <button type="button" class="chip" data-csize="9-12" aria-pressed="true">9–12</button>
+        <button type="button" class="chip" data-csize="13-15" aria-pressed="false">13–15</button>
+        <span style="width:8px"></span>
+        <button type="button" class="chip" data-where="all" aria-pressed="true">Везде</button>
+        <button type="button" class="chip" data-where="city" aria-pressed="false">В городе</button>
+        <button type="button" class="chip" data-where="out" aria-pressed="false">За городом</button>
+        <span style="width:8px"></span>
+        <button type="button" class="chip banya-chip" id="onlyBanya" aria-pressed="false">♨ Только с баней</button>
+        <button type="button" class="chip" id="onlyConfirmed" aria-pressed="false">Только с ценой на НГ-2027</button>
+      </div>
+      <div class="frow" id="catRow"></div>
+      <div class="frow"><span class="count" id="count"></span></div>
+    </div>
+    <div class="grid" id="grid"><div class="empty">Загружаю каталог…</div></div>
+  </section>
+
+  <section aria-labelledby="h-notes">
+    <h2 id="h-notes">Что важно знать перед бронью</h2>
+    <div class="notes">
+      <div class="note"><h3>Бронирование</h3><ul>
+        <li>Хозяева усадеб говорят, что НГ-даты разбирают в сентябре–октябре. Сейчас остаются единичные варианты, часть из них за 100–200 км.</li>
+        <li>Но в Threads 1–2 декабря ещё выкладывают свободные дома. Работает тактика: опубликовать свой пост с параметрами (сколько человек, баня, даты, радиус). Под такими постами собирается 10–50 предложений за сутки.</li>
+        <li>Цены владельцы почти всегда дают только в директ. Сразу спрашивайте итог за весь период со всеми доплатами.</li>
+        <li>Подтвердите бронь за 2–3 дня и утром 31-го. В отзывах есть случай отмены за 3 часа до заезда.</li>
+      </ul></div>
+      <div class="note"><h3>Деньги и мошенники</h3><ul>
+        <li>Норма — предоплата 50–70%, у ресторанов и клубов часто 100%. Возвращают обычно только если хозяин найдёт замену.</li>
+        <li>Признаки обмана: дом дешевле рынка, давление «желающих много», перевод «в гарантию» до ключей, реквизиты третьих лиц, ссылки на «безопасную оплату» с опечаткой.</li>
+        <li>Безопаснее платить через площадку с фиксацией цены (Realt.Бронь, Kufar Путешествия, holiday.by), сделать видеозвонок из дома и заключить договор.</li>
+        <li>Залог 200–500 BYN. Читайте пункты про шум, пиротехнику и уборку, фотографируйте дом при заезде.</li>
+      </ul></div>
+      <div class="note"><h3>Бани</h3><ul>
+        <li>В домах баня и купель часто стоят отдельно: 70–150 BYN за протопку, купель ещё ~150, иногда лимит 3–4 часа. Спросите, сколько раз топят за двое суток и кто топит.</li>
+        <li>В городских саунах базовая цена обычно на 8–10 человек, за каждого сверх доплата 5–10 BYN в час.</li>
+        <li>Новогодняя наценка в саунах — в 1,5–2,5 раза к обычному тарифу.</li>
+        <li>Банные клубы с пармастерами (VOLKI, «Карелия», SPA Riviera) работают до 23:00, это вариант на день 31-го или на 1–2 января.</li>
+      </ul></div>
+      <div class="note"><h3>Ночь и логистика</h3><ul>
+        <li>Метро в прошлую новогоднюю ночь работало до 04:00 с интервалом 6 минут. График на 2027 год пока не опубликован.</li>
+        <li>Такси дороже всего 00:00–04:00 и снова 05:00–08:00, короткая поездка от ~30 BYN. За город ночью почти не едут, заказывайте трансфер.</li>
+        <li>Официальный салют в прошлом году был около 01:00–01:30 в Александровском сквере, лучший обзор с Октябрьской площади.</li>
+        <li>Готовая еда на НГ — около 100 BYN на человека. Забирайте 30–31-го днём, у доставки бывают акции до −50%.</li>
+        <li>Погода по норме −4…−10 °C, но бывает оттепель. Для лыж и снегоходов проверьте снег за пару дней.</li>
+      </ul></div>
+      <div class="note"><h3>В ресторане спросите</h3><ul>
+        <li>Входит ли алкоголь (почти нигде прямо не написано) и можно ли свой. Свой алкоголь — главная экономия.</li>
+        <li>Это отдельный зал или стол в общем зале, до скольки программа, есть ли танцпол.</li>
+        <li>Совет из Threads: спросите про паузы между музыкальными сетами. 20–30 минут тишины заметно сбивают настроение.</li>
+        <li>Есть ли «ранняя цена» и условия возврата предоплаты.</li>
+      </ul></div>
+      <div class="note"><h3>Если в компании иностранцы</h3><ul>
+        <li>Владелец усадьбы обязан уведомить ОВД в течение 3 часов после заселения. Некоторые хозяева поэтому отказывают иностранным гостям, уточняйте заранее.</li>
+      </ul></div>
+    </div>
+    <div class="method">
+      <h3 style="color:var(--ink)">Как собрано</h3>
+      <p>Шесть параллельных поисков: бани в городе, рестораны и бары, дома и усадьбы, загородные комплексы, события, форумы и отзывы. Плюс ручной просмотр ~15 тредов в Threads с комментариями. Основные источники: relax.by, saunaminska.by, holiday.by, kufar, realt, сайты заведений, Onliner, CityDog, SB.</p>
+      <p>Ограничения: Reddit, отзывы Яндекса и VK не открылись. Форум Onliner по теме НГ почти мёртв. Доступность дат никто не проверял звонком, а цены на страницах заведений иногда расходятся между собой. Перед бронью всё подтверждайте по телефону.</p>
+    </div>
+  </section>
+  <footer>Данные на 2 декабря 2026. Цены в BYN.</footer>
+</div>
+
+<script>
+(function(){
+const SIZES={"7-8":[7,8],"9-12":[9,12],"13-15":[13,15]};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:null;
+const fmt=n=>Math.round(n).toLocaleString("ru-RU");
+
+// countdown
+try{const now=new Date();const t=new Date(2026,11,31);const d=Math.ceil((t-now)/864e5);
+ const el=document.getElementById("countdown");
+ if(d>0){el.innerHTML="<b>"+d+"</b>"+(d%10==1&&d%100!=11?"день":(d%10>=2&&d%10<=4&&(d%100<10||d%100>=20))?"дня":"дней")+" до 31 декабря";}
+ else if(d===0){el.innerHTML="<b>Сегодня</b>31 декабря";} else {el.innerHTML="<b>С Новым годом</b>";}
+}catch(e){}
+
+// ---------- shortlist ----------
+const SCEN=[
+ {key:"bath",title:"Ночь в бане в Минске",sub:"Одна ночь 31→1. Еда и алкоголь свои или из доставки (~100 BYN/чел). Самый дешёвый и ещё доступный формат."},
+ {key:"house",title:"Свой дом с баней на 2 ночи",sub:"31→2, всё своё: застолье, баня, сон. Главный формат и главный дефицит — решать быстро."},
+ {key:"resort",title:"Загородный комплекс: свой дом + общий банкет",sub:"Программа, ведущий и дискотека готовы, а спите и паритесь в своём доме."},
+ {key:"city",title:"Ресторан или бар своей компанией",sub:"Без готовки и уборки. Закрытый зал или VIP-комната, домой на такси или метро."}
+];
+const PICKS=[
+ {s:"bath",id:"vitebsky-dvorik",name:"«Витебский дворик»",where:"Центр, ул. Витебская 11 (у Немиги)",cap:16,tiers:[[8,1600],[16,2000]],priceNote:"2000 за большой зал, 1600 за малый (до 8)",banya:"Парная, бассейн",why:"Самый центр, до 16 человек, караоке. Еду и алкоголь можно свои. До салюта пешком.",watch:"Цены сверены, но на сайте нет фиксированной ночи: «время на выбор, минимум 3 часа». Уточните, что 2000 — это вся ночь.",chk:"цифры сверены"},
+ {s:"bath",id:"anely-opytny",name:"«Анёлы»",where:"п. Опытный, 6 км от МКАД · ~25 мин",cap:15,tiers:[[8,1400],[15,1600]],priceNote:"22:00–09:00: хамам до 15 — 1600, баня с бассейном до 8 — 1400",banya:"Баня, хамам, пруд с прорубью, чан и купель на дровах",why:"Самый «банный» вариант: прорубь, чан, можно позвать парильщика.",watch:"Больше 8 человек — только хамам-зал. С 24.12 по 07.01 действует праздничная наценка.",chk:"сверено с сайтом"},
+ {s:"bath",id:"dom-s-banej-podlesnaya",name:"Дом с баней на дровах",where:"Минск, ул. Подлесная (м. Восток)",cap:12,tiers:[[8,750],[12,1000]],priceNote:"750 на 6–8, 1000 на 9–12, с 21:00 до 07:00",banya:"Баня на дровах",why:"Самая низкая цена среди найденных, отдельный дом в городе.",watch:"Не больше 12 человек."},
+ {s:"bath",id:"aquilon-floating",name:"Плавучая баня «Aquilon»",where:"Минское море · ~30 мин",cap:15,tiers:null,priceNote:"от 1500 за 6 человек + доплата за каждого сверх",banya:"Баня-понтон на водохранилище",why:"Самый необычный вариант: баня прямо на воде.",watch:"Цену на всю компанию считать по телефону, ночевать негде."},
+ {s:"house",id:"terem-lux",name:"«Терем-люкс»",where:"Минск, 1-й Радиаторный пер. · ~15 мин",cap:15,tiers:[[15,4500]],priceNote:"4500 за 2 суток 31.12–02.01",banya:"Русская и финская парные, бассейн 6×4 с горкой, купель",why:"Дом с баней на 2 ночи прямо в городе: 5 спален, бильярд, караоке. Трансфер не нужен.",watch:"Сама парная рассчитана на 10 взрослых одновременно.",chk:"сверено с сайтом"},
+ {s:"house",id:"dobry-gust-veragi",name:"«Добры густ»",where:"Вераги, Логойский р-н · ~50 мин",cap:20,tiers:[[10,3000],[20,6000]],priceNote:"3000 за коттедж на ~10 за 2 ночи; два коттеджа — 6000",banya:"Баня, бассейн, джакузи",why:"Лучшая цена за 2 ночи с баней. Бильярд, площадка для фейерверков.",watch:"Больше 10 человек — два коттеджа.",chk:"сверено с сайтом"},
+ {s:"house",id:"ramhata-padnevichi",name:"«Рамхата»",where:"Падневичи, Воложинский р-н · ~50 мин",cap:14,tiers:[[14,3600]],priceNote:"597 USD (≈1800 BYN) в сутки, ≈3600 за 31.12–02.01",banya:"Баня включена",why:"Самый бюджетный дом с баней для 12–14 человек.",watch:"Около часа езды, уровень проще остальных. Цена в долларах.",chk:"сверено с holiday.by"},
+ {s:"house",id:"silichi-place-house",name:"Дом у склона Силичи",where:"Силичи, Логойский р-н · ~50 мин",cap:13,tiers:[[13,7000]],priceNote:"7000 за 3 ночи 30.12–02.01 + залог 500",banya:"Баня на весь период включена",why:"6 спален, лаунж-терраса. Лыжи, тюбинг и каток пешком.",watch:"Заезд 30-го. Найдено в Threads, цена от владельцев."},
+ {s:"house",id:"vice-house-perhurovo",name:"Vice House",where:"Перхурово, Дзержинский р-н · ~35 мин",cap:25,tiers:[[25,7500]],priceNote:"7500 за «новогоднюю ночь», с ночёвкой до 25 человек",banya:"Баня, бассейн, караоке",why:"Вилла для большой компании, есть залы на 20 и 100 человек.",watch:"Не указано, одна это ночь или 31.12–02.01. Еду и программу организуете сами.",chk:"цена сверена"},
+ {s:"resort",id:"zarechany-bez-zabot",name:"Заречаны, пакет «Без забот»",where:"Пуховичский р-н · ~35 мин",cap:14,tiers:[[12,7600],[14,7600]],priceNote:"7600 за дом на 2 ночи: Гостевой до 12 или Банный до 14",banya:"Баня с бассейном входит в пакет",why:"Свой дом, общий банкет с ведущим и дискотекой и баня — всё в одной цене.",watch:"Остальные дома уже заняты, бронь только через администратора.",chk:"сверено с сайтом"},
+ {s:"resort",id:"robinson-club-cottage-restaurant",name:"Robinson Club",where:"Минское море · ~25 мин",cap:null,tiers:null,priceNote:"коттедж 2600–7500 за 2 суток + ресторан 350–900/чел",banya:"Сауна и джакузи в коттеджах, есть вариант с чаном",why:"Коттеджи с сауной и несколько ресторанов с программой на территории.",watch:"Цены коттеджей взяты со страницы «НГ 2026». Сайт при проверке не открылся, обязательно подтвердить."},
+ {s:"resort",id:"festivalny-tranzit-v-volshebstvo",name:"Клуб «Фестивальный»",where:"у Ракова · ~45 мин",cap:null,pp:[640,1220],priceNote:"640/чел ужин и шоу; 1220/чел пакет на 2 ночи",banya:"VIP-дом с баней на 9 мест",why:"Сильное шоу, костёр, лыжи на территории.",watch:"100% предоплата. Дороже бюджета."},
+ {s:"city",id:"rustaveli-vip-hall",name:"Rustaveli, VIP-зал",where:"Советская, 17 · центр",cap:17,tiers:[[17,4500]],priceNote:"VIP-зал 4500 на компанию или 350 + 30/чел в общем зале",why:"Закрытый зал до 17 человек, караоке, до 07:00, можно свой алкоголь.",watch:"Уточнить, что входит в 4500. Депозит за бронь 300.",chk:"сверено с сайтом"},
+ {s:"city",id:"zavod-gastropub",name:"ZAVOD / «Особняк»",where:"Минск, караоке-гастропабы",cap:22,pp:[180],priceNote:"от 180/чел; VIP-комнаты на 10–22 по запросу",why:"Караоке и танцы до 06–07 утра, недорого.",watch:"100% предоплата, цена VIP-комнат на НГ не опубликована."},
+ {s:"city",id:"mlyn-ruzh-cabaret",name:"Млын Руж",where:"Минск, шоу-ресторан",cap:14,pp:null,priceNote:"цена по телефону",why:"Кабаре-шоу и танцы до 05:00, VIP-комнаты на 10–14.",watch:"Места ограничены."},
+ {s:"city",id:"robinson-city-hotel",name:"Robinson City",where:"Зыбицкая, 4 · барный квартал",cap:null,pp:[500,600],priceNote:"банкет 500 или 600/чел + номер в отеле",why:"Банкет и номер в отеле в самом центре: после праздника не нужно такси.",watch:"Программа ещё «в разработке»."}
+];
+let size="9-12";
+function estimate(p,[a,b]){
+ if(p.cap && p.cap<a) return {fit:"n",txt:"не влезете",sub:"максимум "+p.cap+" чел."};
+ const fitTag = p.cap ? (p.cap<b?"q":"y") : "q";
+ const fitTxt = p.cap ? (p.cap<b?"до "+p.cap+" чел.":"влезаете") : "уточнить";
+ if(p.pp){return {fit:fitTag,fitTxt,txt:p.pp.map(fmt).join(" / ")+" BYN",sub:"на человека"};}
+ if(p.tiers){
+  const hi=Math.min(b,p.cap||b);
+  const priceFor=n=>{for(const [m,v] of p.tiers) if(n<=m) return v; return p.tiers[p.tiers.length-1][1];};
+  const v1=priceFor(a)/a, v2=priceFor(hi)/hi;
+  const lo=Math.min(v1,v2), hi2=Math.max(v1,v2);
+  return {fit:fitTag,fitTxt,txt:"≈"+fmt(lo)+(Math.round(lo)!==Math.round(hi2)?"–"+fmt(hi2):"")+" BYN",sub:"на человека при "+a+"–"+hi+" гостях"};
+ }
+ return {fit:fitTag,fitTxt,txt:"—",sub:"цену считать по запросу"};
+}
+function renderScen(){
+ const [a,b]=SIZES[size];
+ document.getElementById("scenarios").innerHTML=SCEN.map(sc=>{
+  const picks=PICKS.filter(p=>p.s===sc.key).map(p=>{
+   const e=estimate(p,[a,b]);
+   const fitLabel=e.fit==="n"?e.txt:e.fitTxt;
+   return `<article class="pick ${e.fit==="n"?"nofit":""}">
+    <div class="pick-top"><h3>${esc(p.name)}</h3><span class="fit ${e.fit}">${esc(fitLabel)}</span></div>
+    <div class="where">${esc(p.where)}</div>
+    <div class="pp">${e.fit==="n"?"—":esc(e.txt)}<small>${esc(e.fit==="n"?e.sub:e.sub)}</small></div>
+    <div class="where mono" style="font-size:.78rem">${esc(p.priceNote)}</div>
+    ${p.banya?`<div class="banya">${esc(p.banya)}</div>`:""}
+    <p>${esc(p.why)}</p>
+    ${p.watch?`<div class="watch">${esc(p.watch)}</div>`:""}
+    ${p.chk?`<div class="mono" style="font-size:.72rem;color:var(--ok)">✓ ${esc(p.chk)} 2 декабря</div>`:""}
+    <button type="button" class="linkbtn" data-jump="${esc(p.id)}">Источники и детали</button>
+   </article>`}).join("");
+  return `<div class="scen"><div class="scen-head"><h3 style="font-family:var(--f-display);font-weight:500;font-size:1.15rem">${esc(sc.title)}</h3><p>${esc(sc.sub)}</p></div><div class="picks">${picks}</div></div>`;
+ }).join("");
+}
+document.querySelectorAll(".seg button").forEach(btn=>btn.addEventListener("click",()=>{
+ size=btn.dataset.size;
+ document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===btn)));
+ renderScen();
+ setCSize(size);
+}));
+renderScen();
+
+// ---------- catalogue ----------
+const TYPE={banya:"Баня",restaurant:"Ресторан",bar:"Бар",club:"Клуб",house:"Дом",agrousadba:"Агроусадьба",resort:"Комплекс",hotel:"Отель",glamping:"Глэмпинг",event:"Событие",activity:"Активность",other:"Другое"};
+const STATUS={confirmed_2027:"Цена НГ-2027",last_year_reference:"Цена прошлого НГ",regular_price_only:"Обычный прайс",unknown:"Цена неизвестна"};
+const TIER={budget:1,mid:2,premium:3};
+const TIERL={budget:"бюджетно",mid:"средне",premium:"дорого"};
+let DATA=[]; const st={q:"",csize:"9-12",where:"all",banya:false,conf:false,cats:new Set(),sort:"status"};
+try{const saved=JSON.parse(localStorage.getItem("ny27f")||"null"); if(saved){Object.assign(st,saved,{cats:new Set(saved.cats||[])});}}catch(e){}
+function save(){try{localStorage.setItem("ny27f",JSON.stringify({...st,cats:[...st.cats],q:""}));}catch(e){}}
+function setCSize(v){st.csize=v;document.querySelectorAll("[data-csize]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.csize===v)));render();save();}
+function fitsSize(o,key){
+ if(key==="all") return true;
+ const [a]=SIZES[key];
+ if(o.capacity_max && o.capacity_max<a) return false;
+ if(o.fits && o.fits.length) return o.fits.includes(key);
+ return true;
+}
+function card(o){
+ const links=(o.links||[]).map(safeUrl).filter(Boolean);
+ const srcs=(o.sources||[]).filter(s=>safeUrl(s.url));
+ const cap=o.capacity_max?(o.capacity_min?o.capacity_min+"–":"до ")+o.capacity_max+" чел.":"уточнять";
+ const drive=o.in_city?("в городе"+(o.drive_minutes_from_center?", ~"+o.drive_minutes_from_center+" мин":"")):(o.drive_minutes_from_center?"~"+o.drive_minutes_from_center+" мин от центра":"за городом");
+ const rev=(o.reviews||[]).filter(r=>r.plus||r.minus||r.summary);
+ const alt=(o.alt_prices||[]).filter(x=>x.pp||x.total);
+ return `<article class="card" id="c-${esc(o.id)}">
+  <div class="card-head">
+   <div class="tags"><span class="st ${esc(o.status_2027)}">${esc(STATUS[o.status_2027]||"Цена неизвестна")}</span><span class="tag">${esc(TYPE[o.type]||o.type||"")}</span>${o.price_tier?`<span class="tag">${esc(TIERL[o.price_tier]||"")}</span>`:""}${(o.cats||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}</div>
+   <h3>${esc(o.name)}</h3>
+  </div>
+  <dl class="meta">
+   <dt>Где</dt><dd>${esc(o.location||"—")} · ${esc(drive)}</dd>
+   <dt>Сколько</dt><dd>${esc(cap)}${o.fits&&o.fits.length?" · подходит: "+esc(o.fits.join(", ")):""}</dd>
+   ${o.format?`<dt>Формат</dt><dd>${esc(o.format)}</dd>`:""}
+   ${o.price_total_byn?`<dt>Цена</dt><dd class="mono">${esc(o.price_total_byn)}</dd>`:""}
+   ${o.price_per_person_byn?`<dt>На чел.</dt><dd class="mono">${esc(o.price_per_person_byn)}</dd>`:""}
+   ${o.has_banya?`<dt>Баня</dt><dd class="banya" style="font-size:inherit">${esc(o.banya_details||"есть")}</dd>`:""}
+  </dl>
+  ${o.ny_offer?`<p class="offer">${esc(o.ny_offer)}</p>`:""}
+  <details><summary>Плюсы, минусы, источники</summary><div class="dl">
+   ${o.highlights?`<div><b>Плюсы.</b> ${esc(o.highlights)}</div>`:""}
+   ${o.cons?`<div><b>Минусы.</b> ${esc(o.cons)}</div>`:""}
+   ${o.availability_note?`<div><b>Наличие.</b> ${esc(o.availability_note)}</div>`:""}
+   ${alt.length?`<div><b>Другие цифры в источниках.</b> ${alt.map(x=>esc([x.total,x.pp].filter(Boolean).join("; "))).join(" · ")}</div>`:""}
+   ${rev.map(r=>`<div><b>Отзывы${r.sentiment?" ("+esc({positive:"хвалят",mixed:"смешанные",negative:"ругают"}[r.sentiment]||r.sentiment)+")":""}.</b> ${esc([r.plus,r.minus].filter(Boolean).join(" Минусы: "))}</div>`).join("")}
+   ${o.contacts?`<div><b>Контакты.</b> <span class="mono" style="user-select:all">${esc(o.contacts)}</span></div>`:""}
+   ${links.length?`<div><b>Ссылки.</b> ${links.map(l=>`<a href="${esc(l)}" target="_blank" rel="noopener">${esc(l.replace(/^https?:\/\/(www\.)?/,"").slice(0,48))}</a>`).join(", ")}</div>`:""}
+   ${srcs.length?`<div class="src"><b style="color:var(--ink)">Источники</b>${srcs.map(s=>`<div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url.replace(/^https?:\/\/(www\.)?/,"").slice(0,60))}</a>${s.date?" · "+esc(s.date):""}${s.note?" — "+esc(s.note):""}</div>`).join("")}</div>`:""}
+  </div></details>
+ </article>`;
+}
+function render(){
+ const g=document.getElementById("grid"); if(!DATA.length) return;
+ const q=st.q.trim().toLowerCase();
+ let list=DATA.filter(o=>{
+  if(!fitsSize(o,st.csize)) return false;
+  if(st.where==="city"&&!o.in_city) return false;
+  if(st.where==="out"&&o.in_city!==false) return false;
+  if(st.banya&&!o.has_banya) return false;
+  if(st.conf&&o.status_2027!=="confirmed_2027") return false;
+  if(st.cats.size&&!(o.cats||[]).some(c=>st.cats.has(c))) return false;
+  if(q){const hay=[o.name,o.location,o.ny_offer,o.banya_details,o.highlights,o.format,o.type].join(" ").toLowerCase(); if(!hay.includes(q)) return false;}
+  return true;});
+ const sr={confirmed_2027:0,last_year_reference:1,regular_price_only:2,unknown:3};
+ const by={
+  status:(x,y)=>(sr[x.status_2027]??3)-(sr[y.status_2027]??3)||(y.has_banya?1:0)-(x.has_banya?1:0),
+  drive:(x,y)=>(x.drive_minutes_from_center??999)-(y.drive_minutes_from_center??999),
+  tier:(x,y)=>(TIER[x.price_tier]??9)-(TIER[y.price_tier]??9),
+  cap:(x,y)=>(y.capacity_max??0)-(x.capacity_max??0)};
+ list.sort(by[st.sort]||by.status);
+ document.getElementById("count").textContent="Показано "+list.length+" из "+DATA.length;
+ g.innerHTML=list.length?list.map(card).join(""):`<div class="empty">Под эти фильтры ничего нет. Снимите часть фильтров.</div>`;
+}
+function wire(){
+ const qi=document.getElementById("q"); qi.addEventListener("input",()=>{st.q=qi.value;render();});
+ const so=document.getElementById("sort"); so.value=st.sort; so.addEventListener("change",()=>{st.sort=so.value;render();save();});
+ document.querySelectorAll("[data-csize]").forEach(b=>b.addEventListener("click",()=>setCSize(b.dataset.csize)));
+ document.querySelectorAll("[data-where]").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.where===st.where));b.addEventListener("click",()=>{st.where=b.dataset.where;document.querySelectorAll("[data-where]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));render();save();});});
+ const ob=document.getElementById("onlyBanya"); ob.setAttribute("aria-pressed",String(st.banya)); ob.addEventListener("click",()=>{st.banya=!st.banya;ob.setAttribute("aria-pressed",String(st.banya));render();save();});
+ const oc=document.getElementById("onlyConfirmed"); oc.setAttribute("aria-pressed",String(st.conf)); oc.addEventListener("click",()=>{st.conf=!st.conf;oc.setAttribute("aria-pressed",String(st.conf));render();save();});
+ const cats=[...new Set(DATA.flatMap(o=>o.cats||[]))];
+ const cr=document.getElementById("catRow");
+ cr.innerHTML=cats.map(c=>`<button type="button" class="chip" data-cat="${esc(c)}" aria-pressed="${st.cats.has(c)}">${esc(c)}</button>`).join("");
+ cr.querySelectorAll("[data-cat]").forEach(b=>b.addEventListener("click",()=>{const c=b.dataset.cat; st.cats.has(c)?st.cats.delete(c):st.cats.add(c); b.setAttribute("aria-pressed",String(st.cats.has(c)));render();save();}));
+ setCSize(st.csize);
+}
+document.getElementById("scenarios").addEventListener("click",e=>{
+ const b=e.target.closest("[data-jump]"); if(!b) return;
+ const id=b.dataset.jump;
+ if(!DATA.some(o=>o.id===id)) return;
+ st.q="";document.getElementById("q").value="";st.cats.clear();st.banya=false;st.conf=false;st.where="all";
+ document.querySelectorAll("[data-cat],#onlyBanya,#onlyConfirmed").forEach(x=>x.setAttribute("aria-pressed","false"));
+ document.querySelectorAll("[data-where]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.where==="all")));
+ setCSize("all");
+ const el=document.getElementById("c-"+id);
+ if(el){el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});const d=el.querySelector("details");if(d)d.open=true;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800);}
+});
+fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("factCount").textContent=d.length+" мест в каталоге";wire();render();})
+ .catch(()=>{document.getElementById("grid").innerHTML='<div class="empty">Каталог не загрузился. Обновите страницу.</div>';});
+})();
+</script>
