@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Новый год 2027 в Минске</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="robots" content="noindex, nofollow">
@@ -130,6 +132,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .src{display:grid;gap:4px;font-size:.8rem;color:var(--muted)}
 .src a{overflow-wrap:anywhere}
 .empty{padding:40px 0;color:var(--muted);text-align:center}
+/* photos */
+.ph{position:relative;margin:-16px -16px 0;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:var(--bg);aspect-ratio:16/10;max-width:none}
+.pick .ph{margin:-14px -16px 0}
+.ph-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ph-track::-webkit-scrollbar{display:none}
+.ph-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.ph-nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:18px;line-height:32px;text-align:center;cursor:pointer;padding:0;opacity:.85}
+.ph-nav:hover{opacity:1}
+.ph-nav.prev{left:8px}.ph-nav.next{right:8px}
+.ph-dots{position:absolute;bottom:8px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.ph-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}
+.ph-dots i.on{background:#fff}
+.ph-src{position:absolute;top:8px;right:8px;font-family:var(--f-mono);font-size:.65rem;padding:2px 6px;border-radius:4px;background:rgba(0,0,0,.5);color:#fff;text-decoration:none;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-none{display:flex;align-items:center;justify-content:center;aspect-ratio:auto;height:44px;font-family:var(--f-mono);font-size:.72rem;color:var(--muted)}
+@media (hover:none){.ph-nav{display:none}}
 
 /* notes */
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 36px;margin-top:20px}
@@ -139,6 +156,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .method{font-size:.9rem;color:var(--muted);display:grid;gap:8px;max-width:75ch;margin-top:14px}
 footer{padding-block:24px 48px;font-size:.82rem;color:var(--muted)}
 @media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:700px){.filters{position:static}}
 @media (max-width:520px){.cal{gap:4px}.day{padding:6px}.day .d{font-size:1.05rem}.day .t{font-size:.7rem}.countdown{text-align:left}}
 </style>
 
@@ -286,6 +304,7 @@ footer{padding-block:24px 48px;font-size:.82rem;color:var(--muted)}
 <script>
 (function(){
 const SIZES={"7-8":[7,8],"9-12":[9,12],"13-15":[13,15]};
+let DATA=[];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https?:\/\//i.test(u||"")?u:null;
 const fmt=n=>Math.round(n).toLocaleString("ru-RU");
@@ -343,7 +362,9 @@ function renderScen(){
   const picks=PICKS.filter(p=>p.s===sc.key).map(p=>{
    const e=estimate(p,[a,b]);
    const fitLabel=e.fit==="n"?e.txt:e.fitTxt;
+   const od=DATA.find(o=>o.id===p.id);
    return `<article class="pick ${e.fit==="n"?"nofit":""}">
+    ${photos(od,false)}
     <div class="pick-top"><h3>${esc(p.name)}</h3><span class="fit ${e.fit}">${esc(fitLabel)}</span></div>
     <div class="where">${esc(p.where)}</div>
     <div class="pp">${e.fit==="n"?"—":esc(e.txt)}<small>${esc(e.fit==="n"?e.sub:e.sub)}</small></div>
@@ -370,7 +391,7 @@ const TYPE={banya:"Баня",restaurant:"Ресторан",bar:"Бар",club:"К
 const STATUS={confirmed_2027:"Цена НГ-2027",last_year_reference:"Цена прошлого НГ",regular_price_only:"Обычный прайс",unknown:"Цена неизвестна"};
 const TIER={budget:1,mid:2,premium:3};
 const TIERL={budget:"бюджетно",mid:"средне",premium:"дорого"};
-let DATA=[]; const st={q:"",csize:"9-12",where:"all",banya:false,conf:false,cats:new Set(),sort:"status"};
+const st={q:"",csize:"9-12",where:"all",banya:false,conf:false,cats:new Set(),sort:"status"};
 try{const saved=JSON.parse(localStorage.getItem("ny27f")||"null"); if(saved){Object.assign(st,saved,{cats:new Set(saved.cats||[])});}}catch(e){}
 function save(){try{localStorage.setItem("ny27f",JSON.stringify({...st,cats:[...st.cats],q:""}));}catch(e){}}
 function setCSize(v){st.csize=v;document.querySelectorAll("[data-csize]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.csize===v)));render();save();}
@@ -381,6 +402,33 @@ function fitsSize(o,key){
  if(o.fits && o.fits.length) return o.fits.includes(key);
  return true;
 }
+function photos(o,lazy){
+ const ps=(o&&o.photos||[]).filter(p=>/^img\/[\w.-]+\.jpg$/.test(p.src));
+ if(!ps.length) return "";
+ const src=safeUrl(ps[0].from);
+ return `<div class="ph" data-from='${esc(JSON.stringify(ps.map(p=>p.from)))}'>
+  <div class="ph-track">${ps.map((p,i)=>`<img src="${esc(p.src)}" alt="${esc(o.name)}, фото ${i+1}" ${lazy||i?'loading="lazy"':''} decoding="async">`).join("")}</div>
+  ${ps.length>1?`<button type="button" class="ph-nav prev" aria-label="Предыдущее фото">‹</button><button type="button" class="ph-nav next" aria-label="Следующее фото">›</button><div class="ph-dots">${ps.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}
+  ${src?`<a class="ph-src" href="${esc(src)}" target="_blank" rel="noopener">фото: ${esc(src.replace(/^https?:\/\/(www\.)?/,"").split("/")[0])}</a>`:""}
+ </div>`;
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".ph-nav"); if(!b) return;
+ const t=b.parentElement.querySelector(".ph-track");
+ const n=t.children.length, cur=Math.round(t.scrollLeft/t.clientWidth);
+ const next=(cur+(b.classList.contains("next")?1:-1)+n)%n;
+ t.scrollTo({left:next*t.clientWidth,behavior:"auto"});
+ syncPh(t.parentElement,next);
+});
+document.addEventListener("scroll",e=>{
+ const t=e.target; if(!(t instanceof Element)||!t.classList.contains("ph-track")) return;
+ syncPh(t.parentElement,Math.round(t.scrollLeft/t.clientWidth));
+},true);
+function syncPh(ph,i){
+ ph.querySelectorAll(".ph-dots i").forEach((d,k)=>d.classList.toggle("on",k===i));
+ const from=JSON.parse(ph.dataset.from||"[]")[i]; const a=ph.querySelector(".ph-src");
+ if(a&&safeUrl(from)){a.href=from;a.textContent="фото: "+from.replace(/^https?:\/\/(www\.)?/,"").split("/")[0];}
+}
 function card(o){
  const links=(o.links||[]).map(safeUrl).filter(Boolean);
  const srcs=(o.sources||[]).filter(s=>safeUrl(s.url));
@@ -389,6 +437,7 @@ function card(o){
  const rev=(o.reviews||[]).filter(r=>r.plus||r.minus||r.summary);
  const alt=(o.alt_prices||[]).filter(x=>x.pp||x.total);
  return `<article class="card" id="c-${esc(o.id)}">
+  ${photos(o,true)}
   <div class="card-head">
    <div class="tags"><span class="st ${esc(o.status_2027)}">${esc(STATUS[o.status_2027]||"Цена неизвестна")}</span><span class="tag">${esc(TYPE[o.type]||o.type||"")}</span>${o.price_tier?`<span class="tag">${esc(TIERL[o.price_tier]||"")}</span>`:""}${(o.cats||[]).map(c=>`<span class="tag">${esc(c)}</span>`).join("")}</div>
    <h3>${esc(o.name)}</h3>
@@ -460,7 +509,7 @@ document.getElementById("scenarios").addEventListener("click",e=>{
  const el=document.getElementById("c-"+id);
  if(el){el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});const d=el.querySelector("details");if(d)d.open=true;el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1800);}
 });
-fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("factCount").textContent=d.length+" мест в каталоге";wire();render();})
+fetch("data.json").then(r=>r.json()).then(d=>{DATA=d;document.getElementById("factCount").textContent=d.length+" мест в каталоге";wire();render();renderScen();})
  .catch(()=>{document.getElementById("grid").innerHTML='<div class="empty">Каталог не загрузился. Обновите страницу.</div>';});
 })();
 </script>
